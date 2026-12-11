@@ -71,3 +71,9 @@ Technik
 DOS mit VGA und Sound Blaster (BLASTER-Variable, Standard A220 I5 D1).
 Optionen: MERLE -nosound (ohne Ton), MERLE -nojoy (ohne Joystick).
 Der Spielstand steht in MERLE.DAT.
+
+Geraeusche
+----------
+Schlittenglocken: "Sleigh bells.wav" von The Midnite Wolf (Wikimedia Commons, CC0).
+Alle anderen Geraeusche: Kenney, www.kenney.nl (CC0).
+Musik, Grafik, Geschichte und Programm: eigens fuer die Dave Box gemacht (2026).

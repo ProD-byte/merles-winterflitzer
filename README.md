@@ -19,6 +19,7 @@ Knopf der Schneemann bittet Merle, sie wieder einzusammeln – sonst findet der 
 - Pino feuert während der Fahrten an
 - eigene Musik für jede Strecke, dazu „Jingle Bells“ und „Stille Nacht“ (gemeinfrei, eigene Bearbeitung)
 - Bestenliste mit 9 Plätzen
+- Geräusche: Schlittenglocken von [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sleigh_bells.wav) (CC0), alle anderen von [Kenney](https://kenney.nl) (CC0) – Quellen in `daten/sfx/QUELLEN.txt`
 
 Stufen: Leicht/Mittel/Schwer (Herzen, Tempo, Abstand der Hindernisse, Zahlenraum, Wortlänge).
 
