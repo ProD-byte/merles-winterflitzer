@@ -1,30 +1,73 @@
-MERLES WINTERFLITZER
-====================
-Ein Winterspiel fuer Merle - fuer DOS, DOSBox und die Dave Box.
+MERLES WINTERFLITZER - SPIELANLEITUNG
+=====================================
 
-Vier Strecken im Wechsel:
-  1. Der Eissee          - 3D von hinten, durch die Tore fahren
-  2. Der Winterwald      - Seitenansicht mit dem Schlitten
-  3. Die grosse Abfahrt  - 3D mit dem Schlitten, Kurven und Huegel
-  4. Polarlicht-Nacht    - Seitenansicht auf Schlittschuhen
-Zwischen den Strecken stellt Pino der Pinguin Raetsel:
-Rechnen, Woerter schreiben und ein Bilderpuzzle.
-Am Ende wartet die Schatzrunde mit drei Truhen.
+Worum geht es?
+--------------
+Der Nordwind hat die Wintersterne vom Himmel gepustet. Ohne sie findet
+der Weihnachtsmann heute Nacht nicht den Weg zu den Kindern. Hilf Merle,
+auf sieben Strecken die Sterne wieder einzusammeln! Knopf der Schneemann
+erzaehlt die Geschichte, Pino der Pinguin hilft und feuert dich an.
 
-Tasten (alles mit einer Hand):
-  Pfeil links/rechts   Spur wechseln (3D), auswaehlen
-  Pfeil hoch / Enter   springen
+Starten
+-------
+MERLE.EXE starten. Im Titelbild waehlst du mit Pfeil hoch/runter und Enter:
+  Los geht's!   - neues Spiel (mit der Maerchen-Geschichte)
+  Weiter        - bei der Strecke weitermachen, bis zu der du gekommen bist
+                  (erscheint erst, wenn du schon eine Strecke geschafft hast)
+  Leicht/Mittel/Schwer - Stufe umschalten (Pfeil links/rechts oder Enter)
+  Bestenliste   - die 9 besten Spiele ansehen
+  Ende          - zurueck nach DOS
+
+Steuerung (alles mit einer Hand)
+--------------------------------
+  Pfeil links/rechts   Spur wechseln (3D-Strecken), auswaehlen
+                       in der Seitenansicht: rechts = schneller, links = bremsen
+  Pfeil hoch / Enter   springen bzw. hopsen, bestaetigen
   Pfeil runter         ducken
-  Buchstaben, Zahlen   in den Raetselhuetten eintippen
-  Esc                  Pause
+  Buchstaben, Zahlen   in den Huetten eintippen
+  Enter                in den Erzaehlszenen: weiter
+  Esc                  Pause (weiterspielen oder zum Titel)
 Gamepad/Joystick: Steuerkreuz und Knopf 1 oder 2.
-In der Seitenansicht: rechts = schneller, links = bremsen.
 
-Stufen: Leicht (5 Herzen, Rechnen bis 10), Mittel (4 Herzen, bis 20),
-Schwer (3 Herzen, bis 100).
+Die Strecken
+------------
+  1. Der Eissee          3D, auf Schlittschuhen: durch die Fahnentore fahren,
+                         unter den Wimpelleinen ducken
+  2. Der Winterwald      Seitenansicht mit dem Schlitten: ueber Schneehaufen
+                         und Baumstuempfe springen, unter Aesten ducken
+  3. Die Kristallhoehle  3D: Eiszapfen ausweichen, glitzernde Sterne sammeln
+  4. Die grosse Abfahrt  3D mit dem Schlitten: Kurven, Huegel, Tore
+  5. Die Bobbahn         3D im Bob: Turbo-Pfeile machen schnell
+  6. Polarlicht-Nacht    Seitenansicht auf Schlittschuhen, durch die Eistore
+  7. Nordwind-Jagd       3D: weich den Schneebaellen des Nordwinds aus!
 
-Start: MERLE.EXE   (Optionen: -nosound, -nojoy)
-Sound Blaster wird ueber die BLASTER-Variable gefunden (Standard A220 I5 D1).
-Der Rekord wird in MERLE.DAT gespeichert.
+Jeder Stern zaehlt. Ein Tor gibt 3 Sterne extra. Stoesst Merle irgendwo an,
+verliert sie ein Herz. Sind alle Herzen weg, kannst du die Strecke nochmal
+fahren - die Sterne vom Anfang der Strecke bleiben erhalten.
 
-Musik, Grafik und Programm: eigens fuer die Dave Box gemacht (2026).
+Pinos Huetten (nach jeder Strecke)
+----------------------------------
+  Rechenhuette   plus und minus - Zahl eintippen oder mit Pfeilen waehlen
+  Woerterhuette  Bild ansehen, Wort tippen oder Buchstaben waehlen
+  Puzzlehuette   Bildteile mit den Pfeilen waehlen, mit Enter drehen
+  Memory         Pfeile + Enter: Karten umdrehen, Paare finden
+  Sternenfang    links/rechts laufen und fallende Sterne fangen
+  Pinos Melodie  gut zuhoeren und die Glocken mit den Pfeilen nachspielen
+
+Stufen
+------
+  Leicht   5 Herzen, langsamer, Rechnen bis 10, kurze Woerter
+  Mittel   4 Herzen, Rechnen bis 20
+  Schwer   3 Herzen, schneller, Rechnen bis 100, lange Woerter
+
+Bestenliste
+-----------
+Am Ende traegst du deinen Namen ein (Pfeile + Enter oder einfach tippen).
+Die 9 besten Spiele werden gespeichert (BESTE.DAT); der schwaechste Eintrag
+macht Platz fuer einen neuen.
+
+Technik
+-------
+DOS mit VGA und Sound Blaster (BLASTER-Variable, Standard A220 I5 D1).
+Optionen: MERLE -nosound (ohne Ton), MERLE -nojoy (ohne Joystick).
+Der Spielstand steht in MERLE.DAT.

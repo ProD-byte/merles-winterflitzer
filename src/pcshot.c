@@ -39,6 +39,7 @@ int main(int argc, char **argv)
     long t, maxt = 0;
     int i, z = -1, s = -1, tr = 0, start = -1;
     if (argc == 3 && !strcmp(argv[1], "-cover")) { extern void spiel_cover(void); spiel_init(); spiel_cover(); write_bmp(argv[2]); return 0; }
+    if (argc == 3 && !strcmp(argv[1], "-schachtel")) { extern void spiel_schachtel(void); spiel_init(); spiel_schachtel(); write_bmp(argv[2]); return 0; }
     if (argc == 3 && !strcmp(argv[1], "-hoch")) { extern void spiel_cover_hoch(void); spiel_init(); spiel_cover_hoch(); write_bmp(argv[2]); return 0; }
     if (argc > 2 && !strcmp(argv[1], "-start")) { start = atoi(argv[2]); argv += 2; argc -= 2; }
     if (argc < 3) { fprintf(stderr, "pcshot ordner tick...\n"); return 1; }

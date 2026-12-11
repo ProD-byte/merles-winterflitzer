@@ -16,8 +16,8 @@ i586-pc-msdosdjgpp-strip dist/merle_raw.exe
 (cd dist && exe2coff merle_raw.exe && cat /d/Projekte/_werkzeuge/cwsdpmi/bin/CWSDSTUB.EXE merle_raw > MERLE.EXE && rm -f merle_raw merle_raw.exe)
 cp daten/MUSIK*.RAW dist/
 mkdir -p daten/sprache; cp daten/sprache/SPR*.RAW daten/sprache/SPR*.LIP dist/ 2>/dev/null || true
-$PY -c "open('dist/LIESMICH.TXT','wb').write(open('werkzeug/liesmich.txt','rb').read().replace(b'\r',b'').replace(b'\n',b'\r\n'))"
-(cd dist && rm -f MERLE.ZIP && $PY -c "import zipfile;z=zipfile.ZipFile('MERLE.ZIP','w',zipfile.ZIP_DEFLATED);[z.write(f,'MERLE/'+f) for f in ['MERLE.EXE','LIESMICH.TXT']+__import__('glob').glob('MUSIK*.RAW')+__import__('glob').glob('SPR*.*')]")
-# PC-Vorschau
 PATH=/d/Projekte/_werkzeuge/msys64/ucrt64/bin:$PATH gcc -O2 -Wall -Wno-unused-function src/spiel.c src/pcshot.c -o werkzeug/pcshot.exe -lm
+$PY werkzeug/schachtel.py
+$PY -c "open('dist/LIESMICH.TXT','wb').write(open('werkzeug/liesmich.txt','rb').read().replace(b'\r',b'').replace(b'\n',b'\r\n'))"
+(cd dist && rm -f MERLE.ZIP && $PY -c "import zipfile;z=zipfile.ZipFile('MERLE.ZIP','w',zipfile.ZIP_DEFLATED);[z.write(f,'MERLE/'+f) for f in ['MERLE.EXE','LIESMICH.TXT']+__import__('glob').glob('MUSIK*.RAW')+__import__('glob').glob('SPR*.*')+__import__('glob').glob('DAVEBOX/*')]")
 ls -la dist

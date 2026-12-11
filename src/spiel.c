@@ -1330,3 +1330,27 @@ void spiel_cover_hoch(void)
     bild(&D_HERZ, 96, 170); bild(&D_HERZ, 108, 174);
 }
 
+
+/* Schachtel-Bild (Hochformat, x 85..235): Nacht, Mond mit Schlitten, Knopf, Merle, Pino */
+void spiel_schachtel(void)
+{
+    int i;
+    strecke = 6; look = 6; paletten_strecke(6); kam = 40; tick_nr = 52;
+    welt_nacht();
+    licht(122, 116, 44, L_KALT);
+    fkreis(122, 116, 21, F_SCHNEE3); fkreis(122, 116, 20, F_SCHNEE2); fkreis(119, 113, 16, F_WEISS);
+    fkreis(113, 121, 3, F_SCHNEE2); fkreis(128, 108, 2, F_SCHNEE2);
+    schlitten_zeichnen(146, 118, 6, 1, 1);
+    for (i = -2; i <= 2; i++) {
+        int x = 158 + i * 12, y = 142 - (4 - i * i) * 2;
+        licht(x + 4, y + 4, 8, L_GOLD);
+        bild(&D_STERN, x, y);
+    }
+    knopf_zeichnen(214, 206, 0, 0, 0);
+    pino_buehne(166, 184, 0, 0);
+    bild_gross(&M_SCHLITTEN, 94, 128, 2);
+    for (i = 0; i < 30; i++) teilchen(98 + zuf(30), 182 + zuf(4), -zuff() * 2, -zuff(), F_WEISS, 40, 0);
+    for (i = 0; i < 6; i++) teilchen_tick();
+    teilchen_zeichnen();
+    grosse_flocken(10, 0.3f);
+}
