@@ -377,7 +377,7 @@ static int geschichte_tick(const Eingabe *e)
     if (g_szene == SZ_WEIHNACHT) {
         if (g_phase == 0) {
             g_sl_t = g_pt / 230.0f; if (g_sl_t > 1) g_sl_t = 1;
-            if (g_pt < 230 && g_pt % 9 == 0) ton(((g_pt / 9) & 1) ? T_GLOCKE4 : T_GLOCKE3);
+            if (g_pt < 230 && g_pt % 16 == 0) ton(((g_pt / 16) & 1) ? T_SCHELLEN2 : T_SCHELLEN1);
             if (g_pt < 230 && g_pt % 2 == 0) { int x, y, k; schlitten_bahn(g_sl_t, &x, &y, &k); teilchen(x - (int)g_cam + 20 * k / 20, y - 8 * k / 20, 0.4f, 0.2f, zuf(3) ? F_GELB : F_WEISS, 40, 3); }
             if (g_pt == 230) { glitzer(112 - (int)g_cam, 120, 16); ton(T_HERZ); }
             if (g_pt > 235) { g_wm_x = 118 + (g_pt - 235) * 42 / 60; if (g_wm_x > 160) g_wm_x = 160; }
@@ -391,14 +391,14 @@ static int geschichte_tick(const Eingabe *e)
             if (g_pt < 50) g_wm_x = 160 - g_pt * 42 / 50;
             else g_wm_x = 0;
             if (g_pt > 60) { g_sl_t = 1 + (g_pt - 60) / 240.0f; if (g_sl_t > 2) g_sl_t = 2; }
-            if (g_pt > 60 && g_pt < 300 && g_pt % 9 == 0) ton(((g_pt / 9) & 1) ? T_GLOCKE4 : T_GLOCKE3);
+            if (g_pt > 60 && g_pt < 300 && g_pt % 16 == 0) ton(((g_pt / 16) & 1) ? T_SCHELLEN2 : T_SCHELLEN1);
             if (g_pt > 60 && g_pt % 2 == 0 && g_sl_t < 2) { int x, y, k; schlitten_bahn(g_sl_t, &x, &y, &k); teilchen(x - (int)g_cam + 20 * k / 20, y - 8 * k / 20, -0.4f, 0.2f, zuf(3) ? F_GELB : F_WEISS, 40, 3); }
         }
         if (g_geschenk == 1 && ++g_gk_t >= 50) { g_geschenk = 2; ton(T_KLICK); }
         if (g_geschenk == 3) { g_gk_t++; if (g_gk_t % 6 == 0 && g_gk_t < 200) glitzer(70 - (int)g_cam, 110 - (g_gk_t < 60 ? g_gk_t / 2 : 30), 2); }
     }
-    if (g_szene == SZ_NACHT && nr == 44 && g_timer % 9 == 0 && g_timer < 300) ton(((g_timer / 9) & 1) ? T_GLOCKE4 : T_GLOCKE3);
-    if (g_szene == SZ_SCHLUSS && g_zeit % 9 == 0 && g_zeit > 60 && g_zeit < 330) ton(((g_zeit / 9) & 1) ? T_GLOCKE4 : T_GLOCKE3);
+    if (g_szene == SZ_NACHT && nr == 44 && g_timer % 16 == 0 && g_timer < 300) ton(((g_timer / 16) & 1) ? T_SCHELLEN2 : T_SCHELLEN1);
+    if (g_szene == SZ_SCHLUSS && g_zeit % 16 == 0 && g_zeit > 60 && g_zeit < 330) ton(((g_zeit / 16) & 1) ? T_SCHELLEN2 : T_SCHELLEN1);
 
     if (gedrueckt(e->zurueck, alt.zurueck)) { stimme_stop(); g_folge = g_folge2 = -1; g_phase = 3; g_pt = 0; return 1; }
     /* ---- Ablauf ---- */

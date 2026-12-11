@@ -180,10 +180,31 @@ def tonfolge(noten, dauer, duty=0.25):
         teile.append(rechteck(freq(nt), n, duty) * huelle(n, d=0.4, s=0.3))
     return np.concatenate(teile)
 
-def glocke(nt, dauer=0.5):
+def glocke(nt, dauer=0.7):
+    """Glockenspiel-Platte: unharmonische Teiltoene wie bei einer echten Metallplatte, weicher Anschlag"""
     n = int(dauer * RATE); t = np.arange(n) / RATE; f = freq(nt)
-    x = np.sin(2 * np.pi * f * t) + 0.45 * np.sin(2 * np.pi * 2.0 * f * t) * np.exp(-t * 4) + 0.2 * np.sin(2 * np.pi * 3.01 * f * t) * np.exp(-t * 8)
-    return x * np.exp(-t * 5) * np.minimum(1, t * 400) * 0.45
+    x = np.zeros(n)
+    for verh, laut, abkl in ((1.0, 1.0, 4.0), (2.76, 0.32, 9.0), (5.40, 0.12, 18.0), (8.93, 0.05, 30.0)):
+        if f * verh < RATE / 2.2:
+            x += laut * np.sin(2 * np.pi * f * verh * t) * np.exp(-t * abkl)
+    x += 0.15 * np.sin(2 * np.pi * f * 4 * t) * np.exp(-t * 60)      # heller "Ting" beim Anschlag
+    return x * np.minimum(1, t * 1500) * 0.42
+
+def schellen(saat, dauer=0.32):
+    """Schlittenglocken: viele kleine Schellen mit hohen, unharmonischen Toenen, leicht versetzt geschuettelt"""
+    r = np.random.default_rng(saat)
+    n = int(dauer * RATE); t = np.arange(n) / RATE
+    x = np.zeros(n)
+    for k in range(9):
+        t0 = r.uniform(0, 0.07); f = r.uniform(2300, 4300)
+        tt = np.clip(t - t0, 0, None); an = (t >= t0)
+        for verh, laut in ((1.0, 1.0), (1.47, 0.5), (2.09, 0.25)):
+            if f * verh < RATE / 2.2:
+                x += an * laut * np.sin(2 * np.pi * f * verh * tt + r.uniform(0, 6)) * np.exp(-tt * r.uniform(14, 22))
+    rausch = r.uniform(-1, 1, n)
+    rausch = rausch - np.concatenate(([0], rausch[:-1]))                 # nur hohes Rasseln
+    x += rausch * 0.35 * np.exp(-t * 30)
+    return x / np.abs(x).max() * 0.5 * np.minimum(1, t * 3000)
 
 sfx = {
     'GLOCKE1': glocke('C5'), 'GLOCKE2': glocke('E5'), 'GLOCKE3': glocke('G5'), 'GLOCKE4': glocke('C6'),
@@ -197,7 +218,12 @@ sfx = {
     'ZIEL': tonfolge(['G5', 'G5', 'C6', '.', 'E6', 'D6', 'E6'][:3] + ['E6', 'D6', 'G6'], 0.11, 0.25) * 0.45,
     'SCHADE': tonfolge(['G5', 'E5', 'C5', 'G4'], 0.14, 0.5) * 0.35,
     'BREMS': (rng.uniform(-1, 1, int(0.2 * RATE)) * np.exp(-np.arange(int(0.2 * RATE)) / RATE * 10)) * 0.15,
+    'SCHELLEN1': schellen(3), 'SCHELLEN2': schellen(11),
 }
+for nm in ('GLOCKE1', 'GLOCKE3', 'SCHELLEN1'):     # zum Anhoeren
+    with wave.open(os.path.join(WURZEL, 'shots', nm.lower() + '.wav'), 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(1); w.setframerate(RATE)
+        w.writeframes((np.clip(np.tile(sfx[nm], 1) * 127, -127, 127).astype(np.int16) + 128).astype(np.uint8).tobytes())
 with open(os.path.join(WURZEL, 'src', 'gen_sfx.h'), 'w', newline='\n') as f:
     f.write("/* erzeugt von werkzeug/musik.py */\n")
     namen = list(sfx)
