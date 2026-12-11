@@ -180,47 +180,49 @@ def tonfolge(noten, dauer, duty=0.25):
         teile.append(rechteck(freq(nt), n, duty) * huelle(n, d=0.4, s=0.3))
     return np.concatenate(teile)
 
-def glocke(nt, dauer=0.7):
-    """Glockenspiel-Platte: unharmonische Teiltoene wie bei einer echten Metallplatte, weicher Anschlag"""
-    n = int(dauer * RATE); t = np.arange(n) / RATE; f = freq(nt)
-    x = np.zeros(n)
-    for verh, laut, abkl in ((1.0, 1.0, 4.0), (2.76, 0.32, 9.0), (5.40, 0.12, 18.0), (8.93, 0.05, 30.0)):
-        if f * verh < RATE / 2.2:
-            x += laut * np.sin(2 * np.pi * f * verh * t) * np.exp(-t * abkl)
-    x += 0.15 * np.sin(2 * np.pi * f * 4 * t) * np.exp(-t * 60)      # heller "Ting" beim Anschlag
-    return x * np.minimum(1, t * 1500) * 0.42
+def aufnahme(name, von, bis, laut=0.6):
+    """Stueck aus einer echten Aufnahme (daten/sfx/*.wav, 16 Bit mono) auf 22222 Hz bringen"""
+    from scipy.io import wavfile
+    r, x = wavfile.read(os.path.join(WURZEL, 'daten', 'sfx', name))
+    x = x.astype(float)[int(von * r):int(bis * r)]
+    n = int(len(x) * RATE / r)
+    x = np.interp(np.arange(n) * r / RATE, np.arange(len(x)), x)
+    x -= x.mean()
+    ein, aus = int(0.01 * RATE), int(0.25 * RATE)
+    x[:ein] *= np.linspace(0, 1, ein); x[-aus:] *= np.linspace(1, 0, aus)
+    return x / np.abs(x).max() * laut
 
-def schellen(saat, dauer=0.32):
-    """Schlittenglocken: viele kleine Schellen mit hohen, unharmonischen Toenen, leicht versetzt geschuettelt"""
-    r = np.random.default_rng(saat)
-    n = int(dauer * RATE); t = np.arange(n) / RATE
-    x = np.zeros(n)
-    for k in range(9):
-        t0 = r.uniform(0, 0.07); f = r.uniform(2300, 4300)
-        tt = np.clip(t - t0, 0, None); an = (t >= t0)
-        for verh, laut in ((1.0, 1.0), (1.47, 0.5), (2.09, 0.25)):
-            if f * verh < RATE / 2.2:
-                x += an * laut * np.sin(2 * np.pi * f * verh * tt + r.uniform(0, 6)) * np.exp(-tt * r.uniform(14, 22))
-    rausch = r.uniform(-1, 1, n)
-    rausch = rausch - np.concatenate(([0], rausch[:-1]))                 # nur hohes Rasseln
-    x += rausch * 0.35 * np.exp(-t * 30)
-    return x / np.abs(x).max() * 0.5 * np.minimum(1, t * 3000)
+def datei(name, laut=0.45, bis=None, hoeher=1.0):
+    """Ganzes Geraeusch aus daten/sfx (Kenney, CC0); hoeher > 1 = hoeher und kuerzer abspielen"""
+    from scipy.io import wavfile
+    r, x = wavfile.read(os.path.join(WURZEL, 'daten', 'sfx', name))
+    x = x.astype(float)
+    if bis: x = x[:int(bis * r)]
+    n = int(len(x) * RATE / r / hoeher)
+    x = np.interp(np.arange(n) * r * hoeher / RATE, np.arange(len(x)), x)
+    x -= x.mean()
+    aus = min(len(x) // 3, int(0.03 * RATE))
+    x[-aus:] *= np.linspace(1, 0, aus)
+    return x / np.abs(x).max() * laut
 
+# Geraeusche aus echten Aufnahmen (siehe daten/sfx/QUELLEN.txt); Glocke 381 Hz -> C5 E5 G5 C6
+GL = 381.0
 sfx = {
-    'GLOCKE1': glocke('C5'), 'GLOCKE2': glocke('E5'), 'GLOCKE3': glocke('G5'), 'GLOCKE4': glocke('C6'),
-    'SPRUNG': sweep(300, 900, 0.16, 0.5, 8) * 0.45,
-    'STERN': tonfolge(['E6', 'H6'], 0.05, 0.5) * 0.4,
-    'HERZ': tonfolge(['C6', 'E6', 'G6', 'C7'], 0.05, 0.5) * 0.4,
-    'AUTSCH': (sweep(500, 120, 0.3, 0.5, 6) * 0.5 + rng.uniform(-1, 1, int(0.3 * RATE)) * np.exp(-np.arange(int(0.3 * RATE)) / RATE * 12) * 0.25),
-    'KLICK': tonfolge(['G5'], 0.035, 0.5) * 0.35,
-    'OK': tonfolge(['C6', 'G6'], 0.05, 0.5) * 0.4,
-    'TRUHE': tonfolge(['C5', 'E5', 'G5', 'C6', 'E6', 'G6', 'C7'], 0.06, 0.25) * 0.45,
-    'ZIEL': tonfolge(['G5', 'G5', 'C6', '.', 'E6', 'D6', 'E6'][:3] + ['E6', 'D6', 'G6'], 0.11, 0.25) * 0.45,
-    'SCHADE': tonfolge(['G5', 'E5', 'C5', 'G4'], 0.14, 0.5) * 0.35,
-    'BREMS': (rng.uniform(-1, 1, int(0.2 * RATE)) * np.exp(-np.arange(int(0.2 * RATE)) / RATE * 10)) * 0.15,
-    'SCHELLEN1': schellen(3), 'SCHELLEN2': schellen(11),
+    'GLOCKE1': datei('glocke.wav', 0.5, 0.9, freq('C5') / GL), 'GLOCKE2': datei('glocke.wav', 0.5, 0.9, freq('E5') / GL),
+    'GLOCKE3': datei('glocke.wav', 0.5, 0.9, freq('G5') / GL), 'GLOCKE4': datei('glocke.wav', 0.5, 0.9, freq('C6') / GL),
+    'SPRUNG': datei('sprung.wav', 0.35),
+    'STERN': datei('stern.wav', 0.4),
+    'HERZ': datei('herz.wav', 0.4),
+    'AUTSCH': datei('autsch.wav', 0.55),
+    'KLICK': datei('klick.wav', 0.35),
+    'OK': datei('ok.wav', 0.4),
+    'TRUHE': datei('truhe.wav', 0.5),
+    'ZIEL': datei('ziel.wav', 0.5),
+    'SCHADE': datei('schade.wav', 0.45),
+    'BREMS': datei('brems.wav', 0.35),
+    'SCHELLEN': aufnahme('schlittenglocken.wav', 2.30, 4.70),
 }
-for nm in ('GLOCKE1', 'GLOCKE3', 'SCHELLEN1'):     # zum Anhoeren
+for nm in ('GLOCKE1', 'GLOCKE3', 'SCHELLEN'):     # zum Anhoeren
     with wave.open(os.path.join(WURZEL, 'shots', nm.lower() + '.wav'), 'wb') as w:
         w.setnchannels(1); w.setsampwidth(1); w.setframerate(RATE)
         w.writeframes((np.clip(np.tile(sfx[nm], 1) * 127, -127, 127).astype(np.int16) + 128).astype(np.uint8).tobytes())

@@ -1,0 +1,17 @@
+schlittenglocken.wav
+  "Sleigh bells.wav" von The Midnite Wolf, Wikimedia Commons, Lizenz CC0 (gemeinfrei)
+  https://commons.wikimedia.org/wiki/File:Sleigh_bells.wav
+  (in Mono 44,1 kHz umgewandelt; das Spiel nimmt daraus ein Stueck von 2,4 Sekunden)
+
+Alle anderen Geraeusche: Kenney (www.kenney.nl), Lizenz CC0 (gemeinfrei), siehe KENNEY_LIZENZ.txt
+  glocke.wav   Impact Sounds   impactBell_heavy_000 (fuer Pinos Melodie auf 4 Tonhoehen gebracht)
+  stern.wav    Interface Sounds glass_001
+  herz.wav     Music Jingles   8-Bit jingles/jingles_NES03
+  sprung.wav   Digital Audio   phaseJump1
+  autsch.wav   Impact Sounds   impactSoft_heavy_000
+  klick.wav    Interface Sounds select_002
+  ok.wav       Interface Sounds confirmation_001
+  truhe.wav    Music Jingles   Steel jingles/jingles_STEEL10
+  ziel.wav     Music Jingles   Steel jingles/jingles_STEEL02
+  schade.wav   Music Jingles   Pizzicato jingles/jingles_PIZZI14
+  brems.wav    Impact Sounds   footstep_snow_000
