@@ -1,0 +1,8 @@
+*.log
+BESTE.DAT
+MERLE.DAT
+daten/sprache/*.WAV
+dist/
+shots/
+test/
+werkzeug/pcshot.exe

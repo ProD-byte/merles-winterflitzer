@@ -1,0 +1,30 @@
+MERLES WINTERFLITZER
+====================
+Ein Winterspiel fuer Merle - fuer DOS, DOSBox und die Dave Box.
+
+Vier Strecken im Wechsel:
+  1. Der Eissee          - 3D von hinten, durch die Tore fahren
+  2. Der Winterwald      - Seitenansicht mit dem Schlitten
+  3. Die grosse Abfahrt  - 3D mit dem Schlitten, Kurven und Huegel
+  4. Polarlicht-Nacht    - Seitenansicht auf Schlittschuhen
+Zwischen den Strecken stellt Pino der Pinguin Raetsel:
+Rechnen, Woerter schreiben und ein Bilderpuzzle.
+Am Ende wartet die Schatzrunde mit drei Truhen.
+
+Tasten (alles mit einer Hand):
+  Pfeil links/rechts   Spur wechseln (3D), auswaehlen
+  Pfeil hoch / Enter   springen
+  Pfeil runter         ducken
+  Buchstaben, Zahlen   in den Raetselhuetten eintippen
+  Esc                  Pause
+Gamepad/Joystick: Steuerkreuz und Knopf 1 oder 2.
+In der Seitenansicht: rechts = schneller, links = bremsen.
+
+Stufen: Leicht (5 Herzen, Rechnen bis 10), Mittel (4 Herzen, bis 20),
+Schwer (3 Herzen, bis 100).
+
+Start: MERLE.EXE   (Optionen: -nosound, -nojoy)
+Sound Blaster wird ueber die BLASTER-Variable gefunden (Standard A220 I5 D1).
+Der Rekord wird in MERLE.DAT gespeichert.
+
+Musik, Grafik und Programm: eigens fuer die Dave Box gemacht (2026).
