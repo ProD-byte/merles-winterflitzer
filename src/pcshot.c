@@ -33,14 +33,19 @@ static void write_bmp(const char *name)
     fclose(f);
 }
 
+#include <signal.h>
+static void absturz(int sig) { fprintf(stderr, "\nABSTURZ\n"); exit(3); }
 int main(int argc, char **argv)
 {
+    int alle = 0;
+    signal(SIGSEGV, absturz);
     Eingabe e;
     long t, maxt = 0;
     int i, z = -1, s = -1, tr = 0, start = -1;
     if (argc == 3 && !strcmp(argv[1], "-cover")) { extern void spiel_cover(void); spiel_init(); spiel_cover(); write_bmp(argv[2]); return 0; }
     if (argc == 3 && !strcmp(argv[1], "-schachtel")) { extern void spiel_schachtel(void); spiel_init(); spiel_schachtel(); write_bmp(argv[2]); return 0; }
     if (argc == 3 && !strcmp(argv[1], "-hoch")) { extern void spiel_cover_hoch(void); spiel_init(); spiel_cover_hoch(); write_bmp(argv[2]); return 0; }
+    if (argc > 1 && !strcmp(argv[1], "-alle")) { alle = 1; argv++; argc--; }   /* jeden Tick zeichnen wie unter DOS */
     if (argc > 2 && !strcmp(argv[1], "-start")) { start = atoi(argv[2]); argv += 2; argc -= 2; }
     if (argc < 3) { fprintf(stderr, "pcshot ordner tick...\n"); return 1; }
     for (i = 2; i < argc; i++) if (atol(argv[i]) > maxt) maxt = atol(argv[i]);
@@ -55,6 +60,7 @@ int main(int argc, char **argv)
             printf("t=%ld zustand=%d strecke=%d\n", t, z, s);
         }
         if (spiel_treffer != tr) { tr = spiel_treffer; printf("  Treffer t=%ld strecke=%d typ=%d abstand=%.0f\n", t, spiel_strecke_nr, spiel_treffer_typ, spiel_treffer_x); }
+        if (alle) { fprintf(stderr, "\r%ld ", t); spiel_zeichnen(); }
         for (i = 2; i < argc; i++)
             if (atol(argv[i]) == t) {
                 char n[256];

@@ -307,6 +307,7 @@ static void fahrt_logik(const Eingabe *e)
 /* ---------- Zeichnen ---------- */
 static void spanne(int y, int x0, int x1, int c)
 {
+    if ((unsigned)y >= H) return;               /* Schneeball-Schatten ganz vorn liegt unter dem Bildrand */
     if (x0 < 0) x0 = 0;
     if (x1 > W) x1 = W;
     if (x1 > x0) memset(fb + y * W + x0, c, x1 - x0);
